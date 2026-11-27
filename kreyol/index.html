@@ -498,7 +498,7 @@ form.form .btn.primary:hover,form.form button[type=submit]:hover{background:#193
 @keyframes tmjeWrite{to{clip-path:inset(0 0 0 0)}}
 @keyframes tmjeFade{to{opacity:1}}
 @keyframes tmjeSign{to{stroke-dashoffset:0}}
-@keyframes tmjeIntroExit{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes tmjeIntroExit{to{opacity:0;visibility:hidden;pointer-events:none;display:none}}
 
 @media(prefers-reduced-motion:reduce){#welcome-intro{animation:tmjeIntroExit .2s ease 1.8s forwards}#welcome-intro .signature-flourish{animation:none;stroke-dashoffset:0}}
 </style>
@@ -1207,6 +1207,19 @@ a.btn.primary[href="#formulaire"]::after{content:none!important;display:none!imp
   </div>
 
 </div>
+<script id="lam-kreyol-intro-hard-stop">
+(function(){
+  var intro=document.getElementById('welcome-intro');
+  if(!intro)return;
+  window.setTimeout(function(){
+    intro.style.setProperty('opacity','0','important');
+    intro.style.setProperty('visibility','hidden','important');
+    intro.style.setProperty('pointer-events','none','important');
+    intro.style.setProperty('display','none','important');
+    if(intro.parentNode)intro.parentNode.removeChild(intro);
+  },4000);
+})();
+</script>
 
 <header class="nav">
 <div class="wrap navin">
