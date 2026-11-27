@@ -651,6 +651,25 @@ input,select,textarea{font-size:.84rem}
 }
 </style>
 
+
+<script id="lam-language-animation-continuity">
+/* Keep the same fast page experience when visitors switch languages.
+   The destination page still runs its own animations; the French welcome
+   intro is skipped on language switches so it does not replay unexpectedly. */
+(function () {
+  document.addEventListener("click", function (event) {
+    const link = event.target && event.target.closest
+      ? event.target.closest('a[lang="fr"], a[lang="en"], a[lang="ht"]')
+      : null;
+    if (!link || !link.href) return;
+    try {
+      const destination = new URL(link.href, window.location.href);
+      destination.searchParams.set("entered", "1");
+      link.href = destination.href;
+    } catch (error) {}
+  }, true);
+})();
+</script>
 </head>
 <body>
 
