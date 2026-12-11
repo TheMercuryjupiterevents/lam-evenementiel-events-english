@@ -2209,7 +2209,7 @@ document.addEventListener('click',function(event){
 <script>
 
 (function(){
-  var form=document.queryChwazior('form.form');
+  var form=document.querySelector('form.form');
   if(!form)return;
   var ids=['inspiration1','inspiration2','inspiration3'];
   // Les anciens champs d’inspiration ne sont plus présents dans les trois nouveaux formulaires.
@@ -2388,7 +2388,7 @@ document.addEventListener('click',function(event){
  function renderPalette(){
    var selected=checks.filter(function(input){return input.checked;}).map(function(input){
      var label=input.closest('label');
-     var dot=label&&label.queryChwazior('.color-dot');
+     var dot=label&&label.querySelector('.color-dot');
      return {name:input.value.replace(' — mélange de plusieurs couleurs',''),color:dot?(dot.style.backgroundColor||dot.style.background):'#cccccc'};
    });
    var custom=customInputs.filter(function(input){return input&&input.dataset.active==='true';}).map(function(input,i){return {name:'Couleur personnalisée '+(i+1),color:input.value};});
@@ -2402,7 +2402,7 @@ document.addEventListener('click',function(event){
  }
  checks.forEach(function(input){input.addEventListener('change',renderPalette);});
  customInputs.forEach(function(input){if(!input)return;input.addEventListener('input',function(){input.dataset.active='true';renderPalette();});});
- var form=document.getElementById('eventInquiryForm')||document.queryChwazior('form');
+ var form=document.getElementById('eventInquiryForm')||document.querySelector('form');
  if(form)form.addEventListener('submit',function(){customInputs.forEach(function(input){if(input&&input.dataset.active!=='true')input.dataset.active='false';});renderPalette();});
  renderPalette();
 })();
@@ -2413,7 +2413,7 @@ document.addEventListener('click',function(event){
 (function(){
   var board=document.getElementById('decorationBoard');
   var summary=document.getElementById('decorationBoardSummary');
-  var form=document.queryChwazior('form.form');
+  var form=document.querySelector('form.form');
   if(!board||!summary||!form)return;
   var groups=['Décor souhaité[]','Formes de ballons[]'];
   var sampleImages={
@@ -2428,7 +2428,7 @@ document.addEventListener('click',function(event){
     'Décor personnalisé / thème sur mesure':'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=500&q=75'
   };
   function chosenValues(){
-    return Array.from(form.queryChwaziorAll('input[type="checkbox"]:checked')).filter(function(el){
+    return Array.from(form.querySelectorAll('input[type="checkbox"]:checked')).filter(function(el){
       return groups.some(function(group){return el.name===group;});
     }).map(function(el){return el.value;});
   }
@@ -2451,10 +2451,10 @@ document.addEventListener('click',function(event){
     });
     summary.textContent=values.join(' • ');
   }
-  form.queryChwaziorAll('input[name="Décor souhaité[]"],input[name="Formes de ballons[]"]').forEach(function(el){el.addEventListener('change',update);});
+  form.querySelectorAll('input[name="Décor souhaité[]"],input[name="Formes de ballons[]"]').forEach(function(el){el.addEventListener('change',update);});
   var clear=document.getElementById('clearDecorationBoard');
   if(clear)clear.addEventListener('click',function(){
-    form.queryChwaziorAll('input[name="Décor souhaité[]"],input[name="Formes de ballons[]"]').forEach(function(el){el.checked=false;});
+    form.querySelectorAll('input[name="Décor souhaité[]"],input[name="Formes de ballons[]"]').forEach(function(el){el.checked=false;});
     var palette=document.getElementById('balloonPalette');if(palette)palette.value='';
     var finish=document.getElementById('balloonFinish');if(finish)finish.value='';
     var notes=document.getElementById('decorationNotes');if(notes)notes.value='';
@@ -2697,7 +2697,7 @@ document.addEventListener('DOMContentLoaded',()=>{translatePage();new MutationOb
 </script>
 
 
-<script id="budget-currency-refresh">(function(){var rate=130.5488;document.querySelectorAll("#devis .form-section").forEach(function(section){var currency=section.queryChwazior("select[name=\"Devise souhaitée\"]"),amount=section.queryChwazior("select[name=\"Montant du budget souhaité\"]"),exact=section.queryChwazior("input[name=\"Bidjè exact disponible\"]");if(!currency||!amount)return;var htg=Array.from(amount.options).map(function(o){return {value:o.value,text:o.text};});function refresh(){var old=amount.value;amount.innerHTML="";var first=new Option("Choisir un montant","");amount.add(first);if(currency.value==="USD"){for(var n=1000;n<=100000;n+=1000){amount.add(new Option("$"+n.toLocaleString("en-US")+" USD (≈ "+Math.round(n*rate).toLocaleString("fr-FR")+" HTG)",n+" USD"));}amount.add(new Option("Autre montant en USD","Autre montant USD"));if(exact)exact.placeholder="Montant exact en USD";}else{htg.slice(1).forEach(function(o){amount.add(new Option(o.text,o.value));});if(exact)exact.placeholder="Montant exact en HTG";}if(Array.from(amount.options).some(function(o){return o.value===old;}))amount.value=old;}currency.addEventListener("change",refresh);refresh();});})();</script>
+<script id="budget-currency-refresh">(function(){var rate=130.5488;document.querySelectorAll("#devis .form-section").forEach(function(section){var currency=section.querySelector("select[name=\"Devise souhaitée\"]"),amount=section.querySelector("select[name=\"Montant du budget souhaité\"]"),exact=section.querySelector("input[name=\"Bidjè exact disponible\"]");if(!currency||!amount)return;var htg=Array.from(amount.options).map(function(o){return {value:o.value,text:o.text};});function refresh(){var old=amount.value;amount.innerHTML="";var first=new Option("Choisir un montant","");amount.add(first);if(currency.value==="USD"){for(var n=1000;n<=100000;n+=1000){amount.add(new Option("$"+n.toLocaleString("en-US")+" USD (≈ "+Math.round(n*rate).toLocaleString("fr-FR")+" HTG)",n+" USD"));}amount.add(new Option("Autre montant en USD","Autre montant USD"));if(exact)exact.placeholder="Montant exact en USD";}else{htg.slice(1).forEach(function(o){amount.add(new Option(o.text,o.value));});if(exact)exact.placeholder="Montant exact en HTG";}if(Array.from(amount.options).some(function(o){return o.value===old;}))amount.value=old;}currency.addEventListener("change",refresh);refresh();});})();</script>
 
 
 
@@ -2716,15 +2716,15 @@ document.addEventListener('DOMContentLoaded',()=>{translatePage();new MutationOb
 (function(){
  function initColorMixers(){
   document.querySelectorAll('.form-section').forEach(function(section){
-   var mixer=section.queryChwazior('.color-mix-live');
+   var mixer=section.querySelector('.color-mix-live');
    if(!mixer||mixer.dataset.ready==='true')return;
    mixer.dataset.ready='true';
-   var preview=mixer.queryChwazior('.color-mix-preview'),label=mixer.queryChwazior('.color-mix-label');
+   var preview=mixer.querySelector('.color-mix-preview'),label=mixer.querySelector('.color-mix-label');
    function update(){
-    var selected=Array.from(section.queryChwaziorAll('input[type="checkbox"]:checked')).filter(function(input){return input.name.indexOf('Couleurs')!==-1||input.name.indexOf('Color Combinations')!==-1;});
+    var selected=Array.from(section.querySelectorAll('input[type="checkbox"]:checked')).filter(function(input){return input.name.indexOf('Couleurs')!==-1||input.name.indexOf('Color Combinations')!==-1;});
     var items=[];
     selected.forEach(function(input){
-     var dot=input.closest('label')&&input.closest('label').queryChwazior('.swatch-dot');
+     var dot=input.closest('label')&&input.closest('label').querySelector('.swatch-dot');
      var bg=dot&&(dot.style.getPropertyValue('--swatch')||dot.style.background);
      if(!bg&&dot)bg=getComputedStyle(dot).backgroundColor;
      if(bg)items.push({name:input.value,color:bg});
